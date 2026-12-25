@@ -1,0 +1,28 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "4",
+   "start_page": 24,
+   "risk_type": "few_customers",
+   "key_sentence": "Our top 10 customers contributed to a significant portion of our Revenue from Operations and 45.29%, 55.53%, 56.25% and 54.06% of our Revenue from Operations in the three months period ended June 30, 2026, Fiscal 2026, Fiscal 2025 and Fiscal 2024 was derived from our top 10 customers.",
+   "sentence_page": 24
+  },
+  {
+   "number": "2",
+   "start_page": 22,
+   "risk_type": "one_plant",
+   "key_sentence": "We conduct our operations through three Manufacturing Facilities at Vapi, Gujarat with an aggregate capacity of 6,962 MT per annum.",
+   "sentence_page": 22
+  },
+  {
+   "number": "6",
+   "start_page": 26,
+   "risk_type": "imported_materials",
+   "key_sentence": "Any restriction on import of raw materials could have an adverse effect on our ability to deliver products to our customers, and our business, financial condition and results of operations.",
+   "sentence_page": 27
+  }
+ ]
+}

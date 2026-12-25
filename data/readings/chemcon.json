@@ -1,0 +1,28 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "7",
+   "start_page": 29,
+   "risk_type": "few_customers",
+   "key_sentence": "In the Fiscals 2020, 2019 and 2018 and 59.35%, 45.94% and 60.01%, respectively, of our revenue from operations were derived from our top five customers (in the respective periods).",
+   "sentence_page": 29
+  },
+  {
+   "number": "12",
+   "start_page": 31,
+   "risk_type": "one_plant",
+   "key_sentence": "Accordingly, our manufacturing operations are and shall for the foreseeable future continue to be concentrated in one location for all of our products.",
+   "sentence_page": 31
+  },
+  {
+   "number": "13",
+   "start_page": 32,
+   "risk_type": "imported_materials",
+   "key_sentence": "We are heavily dependent on the import of raw material from China, a failure to maintain our required supply of raw materials, and any inability on our part to find alternate sources for the procurement of such raw materials, on acceptable terms, could adversely affect our ability to deliver our products to our customers in an efficient, reliable and timely manner, and consequently adversely affect our business, results of operations and financial condition.",
+   "sentence_page": 33
+  }
+ ]
+}

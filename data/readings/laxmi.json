@@ -1,0 +1,21 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "2",
+   "start_page": 30,
+   "risk_type": "one_plant",
+   "key_sentence": "As on the date of this Red Herring Prospectus, our Manufacturing Facilities (including the captive power plant housed in the AI Manufacturing Facility) located in Mahad, Maharashtra within a distance of less than two kilometres of each other.",
+   "sentence_page": 30
+  },
+  {
+   "number": "6",
+   "start_page": 33,
+   "risk_type": "imported_materials",
+   "key_sentence": "70.49% and 76.71% of our Company’s total purchases on a standalone basis, for the six months ended September 30, 2020 and Fiscal 2020, was incurred on imported raw materials and coal and if there are any disruptions in the geographies from which we import raw materials and coal or our ability to import raw materials from such geographies may be adversely impacted and we may not be able to source such raw materials from local suppliers at similar commercial terms or quantities.",
+   "sentence_page": 33
+  }
+ ]
+}

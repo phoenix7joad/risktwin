@@ -1,0 +1,28 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "4",
+   "start_page": 30,
+   "risk_type": "few_customers",
+   "key_sentence": "Of our gross revenue from operations in the nine months ended December 31, 2021 and Fiscal 2021, our largest customer contributed approximately 13.52% and 19.38%, respectively.",
+   "sentence_page": 30
+  },
+  {
+   "number": "23",
+   "start_page": 39,
+   "risk_type": "one_plant",
+   "key_sentence": "All of our manufacturing facilities (which includes our R&D Facilities and Pilot Plant) are located at Sachin in Surat, Gujarat.",
+   "sentence_page": 39
+  },
+  {
+   "number": "36",
+   "start_page": 45,
+   "risk_type": "imported_materials",
+   "key_sentence": "In the nine months ended December 31, 2021, Fiscal 2021, Fiscal 2020 and Fiscal 2019, our purchase of imported raw materials was ₹790.96 million, ₹1,062.49 million, ₹804.07 million, and ₹471.16 million, and constituted 30.63%, 47.47%, 45.59% and 39.85%, respectively, of our total raw material purchase.",
+   "sentence_page": 45
+  }
+ ]
+}

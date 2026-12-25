@@ -1,0 +1,28 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "4",
+   "start_page": 25,
+   "risk_type": "few_customers",
+   "key_sentence": "In Fiscals 2019, 2020 and 2021, revenue from our top 10 customers amounted to ₹ 1,987.20 million, ₹ 1,877.23 million, and ₹ 2,454.64 million, respectively, and represented 50.53%, 44.77%, and 47.90%, respectively, of our total revenues from operations in such periods.",
+   "sentence_page": 25
+  },
+  {
+   "number": "15",
+   "start_page": 30,
+   "risk_type": "one_plant",
+   "key_sentence": "Our manufacturing facilities are all located in close proximity to each other in a particular region and any adverse development affecting such region may have an adverse effect on our business, prospects, financial condition and results of operations.",
+   "sentence_page": 30
+  },
+  {
+   "number": "18",
+   "start_page": 32,
+   "risk_type": "imported_materials",
+   "key_sentence": "In Fiscal 2021, we imported raw materials amounting to ₹ 394.36 million which amounted to 14.56% of our total expenses incurred on raw materials.",
+   "sentence_page": 32
+  }
+ ]
+}

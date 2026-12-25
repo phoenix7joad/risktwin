@@ -1,0 +1,21 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "28",
+   "start_page": 38,
+   "risk_type": "few_customers",
+   "key_sentence": "Revenues generated from sales to our top 10 customers represented 86.65% and 84.01% of our revenue from operations in Fiscal 2020 and in the nine months ended December 31, 2020, respectively.",
+   "sentence_page": 38
+  },
+  {
+   "number": "17",
+   "start_page": 34,
+   "risk_type": "imported_materials",
+   "key_sentence": "In Fiscal 2020 and the nine months ended December 31, 2020, we imported raw materials amounting to ₹ 699.23 million and ₹ 1,172.86 million, respectively, which amounted to 22.44% and 23.63%, respectively, of our total expenses incurred on raw materials.",
+   "sentence_page": 34
+  }
+ ]
+}

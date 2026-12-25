@@ -1,0 +1,21 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "8",
+   "start_page": 32,
+   "risk_type": "few_customers",
+   "key_sentence": "In the three months ended June 30, 2022 and in Fiscal 2022, Fiscal 2021 and Fiscal 2020, our largest customer and our shareholder, Sojitz Corporation, contributed 19.29%, 20.56%, 30.51% and 31.94%, respectively, of our revenue from operations; our top 10 customers contributed 60.69%, 61.99%, 75.70% and 77.14%, respectively, of our revenue from operations; and our top 20 customers contributed 81.75%, 80.94%, 88.66% and 92.05%, respectively, of our revenue from operations.",
+   "sentence_page": 32
+  },
+  {
+   "number": "2",
+   "start_page": 27,
+   "risk_type": "one_plant",
+   "key_sentence": "We conduct our operations at our single manufacturing facility at Hajipir in Gujarat, India.",
+   "sentence_page": 27
+  }
+ ]
+}

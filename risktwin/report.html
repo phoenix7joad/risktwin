@@ -1,0 +1,91 @@
+{% macro page(r) %}PDF page {{ r.page }}{% if r.printed_page %} (printed page {{ r.printed_page }}){% endif %}{% endmacro %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RiskTwin report on {{ name }}</title>
+<style>
+:root { --ink:#1d2422; --soft:#59645f; --line:#d5dbd8; --paper:#fff; --panel:#f3f6f4; --accent:#17594a;
+  --true:#9c2f1f; --not:#17594a; --none:#59645f; }
+* { box-sizing:border-box }
+body { margin:0; background:var(--paper); color:var(--ink); font:16px/1.55 Georgia,"Times New Roman",serif }
+main { max-width:780px; margin:0 auto; padding:40px 20px 64px }
+h1 { font-size:2rem; line-height:1.2; margin:0 0 6px }
+h2 { font-size:1.4rem; margin:44px 0 10px; padding-top:16px; border-top:2px solid var(--ink) }
+h3 { font-size:1.05rem; margin:0 }
+h4, .meta, .count, .tag, .notice { font-family:system-ui,"Segoe UI",Arial,sans-serif }
+h4 { font-size:.85rem; color:var(--soft); margin:22px 0 6px }
+.meta { color:var(--soft); font-size:.86rem }
+p { margin:8px 0 }
+blockquote { margin:6px 0 10px; padding:2px 0 2px 14px; border-left:3px solid var(--line); overflow-wrap:anywhere }
+.new blockquote { border-color:var(--accent) }
+.count { font-size:1.05rem; font-weight:600; background:var(--panel); padding:10px 14px; margin:12px 0 }
+.past { border-top:1px solid var(--line); padding:14px 0; break-inside:avoid }
+.head { display:flex; flex-wrap:wrap; gap:4px 12px; align-items:baseline; justify-content:space-between }
+.tag { font-size:.86rem; font-weight:700; color:var(--none) }
+.tag.came_true { color:var(--true) } .tag.did_not { color:var(--not) }
+.notice { border:2px solid var(--true); padding:10px 14px; margin:0 0 24px; font-size:.95rem }
+a { color:var(--accent); overflow-wrap:anywhere }
+@media print { main { max-width:none; padding:0 } body { font-size:11pt } h2 { break-after:avoid } }
+</style>
+</head>
+<body><main>
+{% if fictional %}
+<p class="notice">Every company, quote and outcome in this report is invented. It exists only to show what a report looks like.</p>
+{% endif %}
+<h1>{{ name }}</h1>
+<p class="meta">RiskTwin report, {{ today }}</p>
+<p>This report takes three types of risk from the company's Red Herring Prospectus (RHP) and shows what happened to earlier specialty chemicals IPOs that disclosed the same type.</p>
+<p>The counts are precedents, not probabilities. They come from {{ companies|length }} past {{ "IPO" if companies|length == 1 else "IPOs" }}, and a bad year for the chemicals industry can affect many of these companies at once.</p>
+
+{% for s in sections %}
+<h2>{{ s.title }}</h2>
+<div class="new">
+<h4>What the new RHP says</h4>
+{% for r in s.new %}
+<blockquote>{{ r.key_sentence }}</blockquote>
+<p class="meta">{% if r.number %}Risk {{ r.number }}, {% endif %}{{ page(r) }}</p>
+{% else %}
+{% if not s.dropped %}<p>No risk of this type was found in the new RHP.</p>{% endif %}
+{% endfor %}
+{% if s.dropped %}<p class="meta">{{ s.dropped }} risk(s) of this type are left out because the copied sentence could not be found in the RHP. Read the Risk Factors section to check them.</p>{% endif %}
+</div>
+<h4>Past companies that disclosed this risk</h4>
+{% if s.past %}
+<p class="count">{{ s.count }}</p>
+{% if s.unlabelled %}<p>No conclusion can be drawn from this count until every outcome has been labelled.</p>{% endif %}
+{% for c in s.past %}
+<div class="past">
+<div class="head"><h3>{{ c.name }}</h3><span class="tag {{ c.outcome or '' }}">{{ labels[c.outcome] }}</span></div>
+<p class="meta">Listed on {{ c.listed_on }}</p>
+{% for q in c.quotes %}
+<blockquote>{{ q.key_sentence }}</blockquote>
+<p class="meta">RHP, {{ page(q) }}</p>
+{% endfor %}
+{% if c.figures and c.outcome %}<p>{{ c.figures }}</p>{% endif %}
+{% if c.note %}<p>{{ c.note }}</p>{% endif %}
+{% if c.source_quote %}<blockquote>{{ c.source_quote }}</blockquote>{% endif %}
+{% if c.source_title %}<p class="meta">Outcome source: {% if c.source_url|safe_url %}<a href="{{ c.source_url }}">{{ c.source_title }}</a>{% else %}{{ c.source_title }}{% endif %}{% if c.source_page %}, page {{ c.source_page }}{% endif %}{% if c.event_date %}. Dated {{ c.event_date }}{% endif %}</p>{% endif %}
+</div>
+{% endfor %}
+{% else %}
+<p>None of the past companies in the data disclosed this risk.</p>
+{% endif %}
+{% endfor %}
+
+<h2>How outcomes were decided</h2>
+<p>People label each outcome from company filings. Claude, an AI model that can make mistakes, sorted the risks and picked the sentences from each RHP. A program then checked that each sentence appears in the RHP.</p>
+<p>For few large customers, the outcome came true if a filing within {{ months }} months of listing reported losing a top customer, or if the group's share of revenue fell by at least {{ points }} percentage points{% if sales %} and sales to the group also fell in rupees{% endif %}.</p>
+<p>For dependence on one plant, it came true if a filing within {{ months }} months of listing reported a shutdown, fire or regulatory closure at the plant. This type also covers companies whose plants are all, or mostly, in the same town.</p>
+<p>For imported raw materials, it came true if a filing within {{ months }} months of listing said that a shortage, delay, restriction or price rise in imported materials or their shipping had cut the company's production, sales or margins.</p>
+<p>"Not found" means that the filings we read did not settle the question. Companies may not report the loss of a customer, so it does not mean that nothing happened.</p>
+{% if complete %}
+<p>Claude listed {{ total }} risks in the new RHP and placed {{ other }} of them outside the three types. This report does not cover those {{ other }}.</p>
+{% else %}
+<p>The new RHP has many other risks, which this report does not cover.</p>
+{% endif %}
+{% for note in notes %}<p>{{ note }}</p>{% endfor %}
+{% if companies %}<p>The past IPOs read for this report are {{ companies|join("; ") }}.</p>{% endif %}
+</main></body>
+</html>

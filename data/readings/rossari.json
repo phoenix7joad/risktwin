@@ -1,0 +1,21 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "3",
+   "start_page": 28,
+   "risk_type": "few_customers",
+   "key_sentence": "Revenue from our top 10 customers across product categories constituted 53.72% of our revenue from operations for Fiscal 2020.",
+   "sentence_page": 29
+  },
+  {
+   "number": "4",
+   "start_page": 29,
+   "risk_type": "one_plant",
+   "key_sentence": "We currently conduct our operations through our sole manufacturing facility located in Silvassa.",
+   "sentence_page": 29
+  }
+ ]
+}

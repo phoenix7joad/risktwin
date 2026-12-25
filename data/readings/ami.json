@@ -1,0 +1,21 @@
+{
+ "complete": false,
+ "model": "Claude, in a Claude Code session",
+ "note": "The sentences from the real RHPs in this report were picked by Claude in a Claude Code session, covering only the three risk types. They were not produced by the tool's own API step, and nobody has yet checked the sorting by hand or measured its accuracy.",
+ "risks": [
+  {
+   "number": "10",
+   "start_page": 31,
+   "risk_type": "few_customers",
+   "key_sentence": "For Fiscals 2021, 2020 and 2019, our top five customers contributed ₹1,513.44 million, ₹1,069.05million, ₹1068.71 million, or 44.43%, 44.61% and 44.81% of our revenue from operations, respectively.",
+   "sentence_page": 31
+  },
+  {
+   "number": "60",
+   "start_page": 53,
+   "risk_type": "imported_materials",
+   "key_sentence": "In Fiscal 2021, we imported raw materials amounting to ₹ 510.21 million, which amounted to 26.78% of our total expenses incurred on raw materials.",
+   "sentence_page": 53
+  }
+ ]
+}
